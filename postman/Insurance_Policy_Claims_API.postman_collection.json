@@ -1,0 +1,268 @@
+{
+  "info": {
+    "name": "Insurance Policy and Claims Administration API",
+    "_postman_id": "a7f24c9d-4c88-4f42-b1a1-92d5c1e01501",
+    "description": "Complete CRUD, status transition, and validation test suite for the Insurance Policy and Claims Administration System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/dashboard/summary"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Customers",
+      "item": [
+        {
+          "name": "List Customers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers"
+          }
+        },
+        {
+          "name": "Get Customer By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers/1"
+          }
+        },
+        {
+          "name": "Create Customer (Valid)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerCode\": \"CUST-2001\",\n  \"fullName\": \"Ananya Verma\",\n  \"dateOfBirth\": \"1991-06-15\",\n  \"phone\": \"+91-9810011223\",\n  \"email\": \"ananya.verma@example.com\",\n  \"address\": \"22 Jubilee Hills, Hyderabad\"\n}"
+            },
+            "url": "{{baseUrl}}/customers"
+          }
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerCode\": \"CUST-2001\",\n  \"fullName\": \"Ananya Verma-Rao\",\n  \"dateOfBirth\": \"1991-06-15\",\n  \"phone\": \"+91-9810099887\",\n  \"email\": \"ananya.verma@example.com\",\n  \"address\": \"24 Jubilee Hills, Hyderabad\"\n}"
+            },
+            "url": "{{baseUrl}}/customers/6"
+          }
+        },
+        {
+          "name": "Delete Customer (Without Policies)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/customers/6"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Insurance Products",
+      "item": [
+        {
+          "name": "List Insurance Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/insurance-products"
+          }
+        },
+        {
+          "name": "Create Insurance Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productCode\": \"PROD-HLT-02\",\n  \"productName\": \"Senior Care Plus\",\n  \"insuranceType\": \"HEALTH\",\n  \"description\": \"Targeted inpatient care for senior citizens.\",\n  \"basePremium\": 18500.00,\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/insurance-products"
+          }
+        },
+        {
+          "name": "Deactivate Product",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"active\": false\n}"
+            },
+            "url": "{{baseUrl}}/insurance-products/6/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Policies",
+      "item": [
+        {
+          "name": "List Policies",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/policies"
+          }
+        },
+        {
+          "name": "Create Policy (Valid)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"policyNumber\": \"POL-2026-0099\",\n  \"customerId\": 1,\n  \"productId\": 1,\n  \"startDate\": \"2026-01-01\",\n  \"endDate\": \"2026-12-31\",\n  \"premiumAmount\": 13500.00,\n  \"sumInsured\": 500000.00,\n  \"policyStatus\": \"ACTIVE\"\n}"
+            },
+            "url": "{{baseUrl}}/policies"
+          }
+        },
+        {
+          "name": "Renew Policy",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newEndDate\": \"2027-12-31\",\n  \"newPremiumAmount\": 14500.00\n}"
+            },
+            "url": "{{baseUrl}}/policies/3/renew"
+          }
+        },
+        {
+          "name": "Delete Policy With Claims (Expect 409 Conflict)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/policies/1"
+          }
+        },
+        {
+          "name": "Cancel Policy Instead of Deleting",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"policyStatus\": \"CANCELLED\"\n}"
+            },
+            "url": "{{baseUrl}}/policies/1/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Claims",
+      "item": [
+        {
+          "name": "List Claims",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/claims"
+          }
+        },
+        {
+          "name": "Register Claim (Valid Incident Date Within Policy)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claimNumber\": \"CLM-2026-0999\",\n  \"policyId\": 1,\n  \"incidentDate\": \"2026-09-10\",\n  \"claimDate\": \"2026-09-12\",\n  \"claimedAmount\": 40000.00,\n  \"claimStatus\": \"SUBMITTED\",\n  \"remarks\": \"Diagnostic and inpatient claim.\"\n}"
+            },
+            "url": "{{baseUrl}}/claims"
+          }
+        },
+        {
+          "name": "Register Claim Outside Policy Dates (Expect 400 Rejected)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claimNumber\": \"CLM-2027-BAD1\",\n  \"policyId\": 1,\n  \"incidentDate\": \"2027-02-15\",\n  \"claimDate\": \"2027-02-16\",\n  \"claimedAmount\": 25000.00,\n  \"claimStatus\": \"SUBMITTED\",\n  \"remarks\": \"Should be rejected because incident date is outside policy period.\"\n}"
+            },
+            "url": "{{baseUrl}}/claims"
+          }
+        },
+        {
+          "name": "Update Claim Status to APPROVED",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claimStatus\": \"APPROVED\",\n  \"approvedAmount\": 36000.00,\n  \"remarks\": \"Approved after document verification.\"\n}"
+            },
+            "url": "{{baseUrl}}/claims/5/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Claim Documents",
+      "item": [
+        {
+          "name": "List Claim Documents",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/claim-documents"
+          }
+        },
+        {
+          "name": "List Pending Documents Only",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/claim-documents?pendingOnly=true"
+          }
+        },
+        {
+          "name": "Create Claim Document Metadata",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claimId\": 5,\n  \"documentType\": \"DISCHARGE_SUMMARY\",\n  \"documentReference\": \"DOC-REF-2026-9901\",\n  \"receivedDate\": \"2026-12-05\",\n  \"verificationStatus\": \"RECEIVED\",\n  \"remarks\": \"Submitted at branch desk.\"\n}"
+            },
+            "url": "{{baseUrl}}/claim-documents"
+          }
+        },
+        {
+          "name": "Verify Claim Document",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"verificationStatus\": \"VERIFIED\",\n  \"receivedDate\": \"2026-12-05\",\n  \"remarks\": \"Verified by claims officer.\"\n}"
+            },
+            "url": "{{baseUrl}}/claim-documents/4/verify"
+          }
+        },
+        {
+          "name": "Delete Claim Document Metadata",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/claim-documents/7"
+          }
+        }
+      ]
+    }
+  ]
+}
