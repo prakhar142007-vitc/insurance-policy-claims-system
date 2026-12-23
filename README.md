@@ -135,3 +135,9 @@ Import [postman/Insurance_Policy_Claims_API.postman_collection.json](postman/Ins
 4. **Attempt to delete a policy with claims** (`409 Conflict`), then cancel via `PATCH /api/policies/{id}/status`.
 5. **Add & verify document metadata** (`POST /api/claim-documents`, `PATCH /api/claim-documents/{id}/verify`).
 6. **Update claim status** (`PATCH /api/claims/{id}/status`) and confirm Dashboard grouping updates.
+
+---
+
+## 7. Submission Checklist & Screenshots
+
+See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) and the `screenshots/` folder for all 8 verification screenshots (`01_project_setup.png` through `08_database_mysql.png`).

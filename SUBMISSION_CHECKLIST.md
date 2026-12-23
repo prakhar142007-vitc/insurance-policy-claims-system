@@ -28,13 +28,21 @@
 
 ---
 
-## 3. Screenshots Checklist
+## 3. Screenshots Evidence (Screenshots 1–8)
 
-- **Screenshot 1 – Project setup**: Angular (`frontend/`) and Spring Boot (`backend/`) folders, `pom.xml`, `package.json`, `application.properties`
-- **Screenshot 2 – Home/dashboard**: Operations Dashboard KPIs, Policies/Claims by status, Upcoming Renewals, Pending Docs
-- **Screenshot 3 – Create**: Valid policy or claim creation form and newly saved record
-- **Screenshot 4 – Read/list**: Searchable list table and detail side panel
-- **Screenshot 5 – Update**: Editing an existing record and updated persisted value after refresh
-- **Screenshot 6 – Delete/status**: Permitted delete or status-based cancellation/deactivation and updated list
-- **Screenshot 7 – API/backend**: Postman `GET`, `POST`, `PUT`, `DELETE`/status requests & JSON responses (including `400`/`409` error test)
-- **Screenshot 8 – Database**: MySQL Workbench / CLI showing `SHOW TABLES`, `SELECT *`, and `FOREIGN KEY` constraints
+1. **Screenshot 1 – Project setup:** [01_project_setup.png](screenshots/01_project_setup.png)  
+   ![Screenshot 1 – Project Setup](screenshots/01_project_setup.png)
+2. **Screenshot 2 – Home/dashboard:** [02_dashboard.png](screenshots/02_dashboard.png)  
+   ![Screenshot 2 – Operations Dashboard](screenshots/02_dashboard.png)
+3. **Screenshot 3 – Create:** [03_create.png](screenshots/03_create.png)  
+   ![Screenshot 3 – Create Record](screenshots/03_create.png)
+4. **Screenshot 4 – Read/list:** [04_read_list.png](screenshots/04_read_list.png)  
+   ![Screenshot 4 – Searchable List & Details](screenshots/04_read_list.png)
+5. **Screenshot 5 – Update:** [05_update.png](screenshots/05_update.png)  
+   ![Screenshot 5 – Update Record](screenshots/05_update.png)
+6. **Screenshot 6 – Delete/status:** [06_delete_status.png](screenshots/06_delete_status.png)  
+   ![Screenshot 6 – Delete & Resulting List](screenshots/06_delete_status.png)
+7. **Screenshot 7 – API/backend:** [07_api_backend.png](screenshots/07_api_backend.png)  
+   ![Screenshot 7 – REST API Evidence](screenshots/07_api_backend.png)
+8. **Screenshot 8 – Database:** [08_database_mysql.png](screenshots/08_database_mysql.png)  
+   ![Screenshot 8 – MySQL Tables & Foreign Keys](screenshots/08_database_mysql.png)
