@@ -5,11 +5,11 @@
 | Field | Details |
 |---|---|
 | Group / Team / Batch Name | [Enter Group/Team/Batch name] |
-| Student Name | Prakhar Agrawal |
-| Student ID / Register Number | [Enter ID] |
+| Student Name(s) | Prakhar Agrawal, Piyush Kumar, Prakhyat Nath |
+| Student ID / USN | 1BM25AI119 (Prakhar Agrawal), 1BM25AI115 (Piyush Kumar), 1BM25AI120 (Prakhyat Nath) |
 | Project Title | 15. Insurance Policy and Claims Administration System |
 | Course / Lab / Batch | [Enter details] |
-| Submission Date | [DD-MM-YYYY] |
+| Submission Date | 24-12-2026 |
 | GitHub Repository URL | https://github.com/prakhar142007-vitc/insurance-policy-claims-system |
 
 ---

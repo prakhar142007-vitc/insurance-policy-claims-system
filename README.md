@@ -2,6 +2,11 @@
 
 An internal **Insurance Operations** web application built with **Angular**, **Spring Boot**, and **MySQL (InnoDB)** for managing customers, insurance products, policies, claims, and claim document metadata.
 
+**Team Members:**
+- Prakhar Agrawal (`1BM25AI119`)
+- Piyush Kumar (`1BM25AI115`)
+- Prakhyat Nath (`1BM25AI120`)
+
 ---
 
 ## 1. Problem Statement & Scope
